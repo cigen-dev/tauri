@@ -139,19 +139,19 @@ workflows:
             if: matrix.cargo == 'cross'
             run: echo "$HOME/.cross/bin" >> "$GITHUB_PATH"
           - name: test tauri-utils
-            run: ${{ matrix.cargo }} ${{ matrix.utils }} --target ${{ matrix.target }} ${{ matrix.args }} -p tauri-utils
+            run: ${{ matrix.cargo }} ${{ matrix.utils }} --target ${{ matrix.target }} ${{ matrix.args }} --manifest-path crates/tauri-utils/Cargo.toml
           - name: run acl-tests
             if: matrix.full
-            run: cargo test --target ${{ matrix.target }} ${{ matrix.args }} -p acl-tests
+            run: cargo test --target ${{ matrix.target }} ${{ matrix.args }} --manifest-path crates/tests/acl/Cargo.toml
           - name: test tauri
-            run: ${{ matrix.cargo }} ${{ matrix.tauri }} --target ${{ matrix.target }} ${{ matrix.args }} -p tauri
+            run: ${{ matrix.cargo }} ${{ matrix.tauri }} --target ${{ matrix.target }} ${{ matrix.args }} --manifest-path crates/tauri/Cargo.toml
           - name: test tauri-runtime-wry
-            run: ${{ matrix.cargo }} ${{ matrix.utils }} --target ${{ matrix.target }} ${{ matrix.args }} -p tauri-runtime-wry
+            run: ${{ matrix.cargo }} ${{ matrix.utils }} --target ${{ matrix.target }} ${{ matrix.args }} --manifest-path crates/tauri-runtime-wry/Cargo.toml
           - name: test tauri examples
             if: matrix.full
             run: |
-              cargo test --target ${{ matrix.target }} ${{ matrix.args }} --examples -p tauri
-              cargo test --target ${{ matrix.target }} ${{ matrix.args }} -p api
+              cargo test --target ${{ matrix.target }} ${{ matrix.args }} --examples --manifest-path crates/tauri/Cargo.toml
+              cargo test --target ${{ matrix.target }} ${{ matrix.args }} --manifest-path examples/api/src-tauri/Cargo.toml
 
       clippy:
         extends: rust
@@ -190,7 +190,7 @@ workflows:
             if: matrix.os == 'ubuntu-latest'
           - modules: all
           - name: test CLI
-            run: cargo test -p tauri-cli ${{ matrix.args }}
+            run: cargo test --manifest-path ./crates/tauri-cli/Cargo.toml ${{ matrix.args }}
 
       test-cli-js:
         extends: [rust, cli, js]
@@ -223,12 +223,15 @@ workflows:
         steps:
           - modules: all
           - name: test
-            run: cargo test -p tauri-bundler
+            run: cargo test --manifest-path ./crates/tauri-bundler/Cargo.toml
 
       test-android:
         triggers: { pull_requests: true, manual: true } # as in tauri: pull requests only
-        extends: [rust, core, cli, js, e2e]
-        strict_inputs: false # its pnpm scripts reach tauri's CLI script; see the e2e template
+        extends: [rust, core, cli, js]
+        # It builds the API package and the example app, and installs the CLI from crates/tauri-cli: it never uses
+        # packages/cli or packages/api-e2e.
+        inputs: [/packages/api, /examples/api, /crates/tauri-plugin]
+        strict_inputs: false # the example's pnpm scripts reach tauri's CLI script; see the e2e template
         image: ${{ matrix.os }}
         matrix:
           os: [ubuntu-latest, macos-latest, windows-latest]
@@ -533,7 +536,7 @@ workflows:
           - linux-deps: { packages: libgtk-3-dev }
           - modules: all
           - name: generate schemas
-            run: cargo build -p tauri-schema-generator
+            run: cargo build --manifest-path ./crates/tauri-schema-generator/Cargo.toml
           - name: check schemas
             run: ./.scripts/ci/has-diff.sh
       audit-rust: { extends: audit-rust, steps: [modules: all, audit-rust: {}] }
