@@ -226,6 +226,7 @@ workflows:
             run: cargo test -p tauri-bundler
 
       test-android:
+        triggers: { pull_requests: true, manual: true } # as in tauri: pull requests only
         extends: [rust, core, cli, js, e2e]
         strict_inputs: false # its pnpm scripts reach tauri's CLI script; see the e2e template
         image: ${{ matrix.os }}
@@ -447,6 +448,7 @@ workflows:
             run: node .scripts/ci/xcode-script-resolution.mjs
 
       rustfmt:
+        triggers: { pull_requests: true, manual: true } # as in tauri: pull requests only
         inputs: ["*.rs", rustfmt.toml]
         modules:
           - rust: { components: [rustfmt], cache: false }
@@ -455,6 +457,7 @@ workflows:
           - run: cargo fmt --all -- --check
 
       prettier:
+        triggers: { pull_requests: true, manual: true } # as in tauri: pull requests only
         extends: js
         inputs: ["**"] # prettier checks every file .prettierignore leaves in
         modules:
@@ -464,6 +467,7 @@ workflows:
           - run: pnpm format:check
 
       taplo:
+        triggers: { pull_requests: true, manual: true } # as in tauri: pull requests only
         github: { name: taplo (.toml files) }
         inputs: ["*.toml"]
         modules:
@@ -473,6 +477,7 @@ workflows:
           - run: taplo fmt --check --diff
 
       eslint:
+        triggers: { pull_requests: true, manual: true } # as in tauri: pull requests only
         extends: js
         inputs: [/packages]
         modules:
@@ -482,6 +487,7 @@ workflows:
           - run: pnpm eslint:check
 
       typescript:
+        triggers: { pull_requests: true, manual: true } # as in tauri: pull requests only
         extends: js
         inputs: [/packages]
         modules:
@@ -495,6 +501,7 @@ workflows:
 
       # Regenerates the API bundle and fails on a diff.
       check-api:
+        triggers: { pull_requests: true, manual: true } # as in tauri: pull requests only
         extends: js
         inputs: [/packages/api, /crates/tauri/scripts]
         modules:
@@ -511,6 +518,7 @@ workflows:
       # Regenerates the config and ACL schemas and fails on a diff: the generator's build script reads tauri-utils and
       # the CLI's version metadata, and writes the schemas and the CLI's copy of the config schema.
       check-schema:
+        triggers: { pull_requests: true, manual: true } # as in tauri: pull requests only
         inputs:
           - Cargo.toml
           - /Cargo.lock
