@@ -1,6 +1,8 @@
 # tauri's CI (the test, lint, format, audit and supply-chain workflows) as one cigen workflow, plus the scheduled runs.
 provider: github
 
+default_branch: dev
+
 templates:
   rust:
     env:
