@@ -1,0 +1,570 @@
+# tauri's CI (the test, lint, format, audit and supply-chain workflows) as one cigen workflow, plus the scheduled runs.
+provider: github
+
+templates:
+  rust:
+    env:
+      RUST_BACKTRACE: "1"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    github:
+      defaults: { run: { shell: bash } }
+  # The crates `tauri` builds on, by Cargo's path dependencies.
+  core:
+    inputs: &core
+      - Cargo.toml
+      - /Cargo.lock
+      - /.cargo
+      - /crates/tauri
+      - /crates/tauri-build
+      - /crates/tauri-codegen
+      - /crates/tauri-macros
+      - /crates/tauri-runtime
+      - /crates/tauri-runtime-wry
+      - /crates/tauri-utils
+  # The CLI and what it builds on.
+  cli:
+    inputs: &cli
+      - Cargo.toml
+      - /Cargo.lock
+      - /.cargo
+      - /crates/tauri-cli
+      - /crates/tauri-bundler
+      - /crates/tauri-macos-sign
+      - /crates/tauri-utils
+  js:
+    inputs: &js [/package.json, /pnpm-lock.yaml, /pnpm-workspace.yaml, /.npmrc]
+  # Everything the end-to-end apps build from: the API package, the CLI, the example app and the core crates. Their
+  # pnpm scripts reach packages/cli/tauri.js, which cigen can't read, so those jobs set `strict_inputs: false`: the
+  # script runs tauri's own CLI, built from these inputs, and nothing in tauri writes $GITHUB_ENV or $GITHUB_PATH.
+  e2e:
+    inputs: [/packages, /examples/api, /crates/tauri-plugin]
+  # Jobs that run in CI and again on a schedule; their steps are the commands of the same names.
+  audit-rust:
+    inputs: [Cargo.lock, Cargo.toml, /.cargo/audit.toml]
+    modules:
+      - rust: { cache: false, tools: [cargo-audit] }
+  audit-js:
+    inputs: [package.json, pnpm-lock.yaml, /pnpm-workspace.yaml]
+    modules:
+      - node: { version: lts/*, install: false }
+  cargo-vet:
+    github: { name: check rust dependencies with cargo vet }
+    inputs: [Cargo.lock, Cargo.toml, /supply-chain]
+    modules:
+      - rust: { cache: false, tools: [cargo-vet@0.9.1] }
+
+commands:
+  audit-rust:
+    steps:
+      - name: Human-readable report
+        run: cargo audit --format terminal
+  audit-js:
+    steps:
+      - run: pnpm audit
+  cargo-vet:
+    steps:
+      - name: Provide audit suggestions
+        run: cargo vet suggest
+  # The WebKitGTK headers and friends, on Linux only.
+  linux-deps:
+    parameters:
+      packages: { type: string }
+    steps:
+      - name: install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y << parameters.packages >>
+  ndk:
+    steps:
+      - name: use the preinstalled NDK
+        shell: bash
+        trust_inputs: points NDK_HOME at the runner's own NDK, outside the project
+        run: echo "NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25, cache: gradle }
+
+workflows:
+  ci:
+    skip: planner
+    triggers:
+      pushes: [dev]
+      pull_requests: true
+      manual: true
+    github:
+      permissions: { contents: read }
+      concurrency:
+        group: ${{ github.workflow }}-${{ github.ref }}
+        cancel-in-progress: true
+    jobs:
+      test-core:
+        extends: [rust, core]
+        inputs: [/crates/tests/acl, /crates/tauri-plugin, /examples]
+        image: ${{ matrix.os }}
+        # `utils` and `wry` are what tauri-utils and tauri-runtime-wry run, `tauri` what tauri runs; `full` runs the ACL
+        # tests and the examples.
+        matrix:
+          - { target: x86_64-pc-windows-msvc, os: windows-latest, cargo: cargo, args: --no-default-features, utils: test, tauri: check, full: false }
+          - { target: x86_64-pc-windows-msvc, os: windows-latest, cargo: cargo, args: --all-features, utils: test, tauri: test, full: true }
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-latest, cargo: cargo, args: --no-default-features, utils: test, tauri: check, full: false }
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-latest, cargo: cargo, args: --all-features, utils: test, tauri: test, full: true }
+          - { target: aarch64-apple-darwin, os: macos-latest, cargo: cargo, args: --no-default-features, utils: test, tauri: check, full: false }
+          - { target: aarch64-apple-darwin, os: macos-latest, cargo: cargo, args: --all-features, utils: test, tauri: test, full: true }
+          - { target: aarch64-apple-ios, os: macos-latest, cargo: cargo, args: --no-default-features, utils: build --lib --bins --tests, tauri: check, full: false }
+          - { target: aarch64-apple-ios, os: macos-latest, cargo: cargo, args: --all-features, utils: build --lib --bins --tests, tauri: build, full: false }
+          - { target: aarch64-linux-android, os: ubuntu-latest, cargo: cross, args: --no-default-features, utils: build --lib --bins --tests, tauri: check, full: false }
+          - { target: aarch64-linux-android, os: ubuntu-latest, cargo: cross, args: --all-features, utils: build --lib --bins --tests, tauri: build, full: false }
+        env:
+          CROSS_REV: 51f46f296253d8122c927c5bb933e3c4f27cc317
+        modules:
+          - rust: { toolchain: "1.92", targets: ["${{ matrix.target }}"] }
+        steps:
+          - linux-deps: { packages: webkit2gtk-4.1 libayatana-appindicator3-dev }
+            if: matrix.target == 'x86_64-unknown-linux-gnu'
+          - modules: all
+          # `cross` is built from a pinned git revision, cached on its own.
+          - name: restore cross
+            if: matrix.cargo == 'cross'
+            id: cross-cache
+            uses: actions/cache@v4
+            with:
+              path: ~/.cross
+              key: cross-${{ runner.os }}-51f46f296253d8122c927c5bb933e3c4f27cc317
+          - name: install cross
+            trust_inputs: installs cross at a pinned git revision, outside the project
+            if: matrix.cargo == 'cross' && steps.cross-cache.outputs.cache-hit != 'true'
+            run: cargo install cross --git https://github.com/cross-rs/cross --rev "$CROSS_REV" --locked --root "$HOME/.cross"
+          - name: add cross to PATH
+            if: matrix.cargo == 'cross'
+            run: echo "$HOME/.cross/bin" >> "$GITHUB_PATH"
+          - name: test tauri-utils
+            run: ${{ matrix.cargo }} ${{ matrix.utils }} --target ${{ matrix.target }} ${{ matrix.args }} -p tauri-utils
+          - name: run acl-tests
+            if: matrix.full
+            run: cargo test --target ${{ matrix.target }} ${{ matrix.args }} -p acl-tests
+          - name: test tauri
+            run: ${{ matrix.cargo }} ${{ matrix.tauri }} --target ${{ matrix.target }} ${{ matrix.args }} -p tauri
+          - name: test tauri-runtime-wry
+            run: ${{ matrix.cargo }} ${{ matrix.utils }} --target ${{ matrix.target }} ${{ matrix.args }} -p tauri-runtime-wry
+          - name: test tauri examples
+            if: matrix.full
+            run: |
+              cargo test --target ${{ matrix.target }} ${{ matrix.args }} --examples -p tauri
+              cargo test --target ${{ matrix.target }} ${{ matrix.args }} -p api
+
+      clippy:
+        extends: rust
+        inputs: [Cargo.toml, /Cargo.lock, /.cargo, /crates, /examples/api/src-tauri]
+        image: ${{ matrix.os }}
+        matrix:
+          - { target: x86_64-pc-windows-msvc, os: windows-latest, cargo: cargo, include: "" }
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-latest, cargo: cargo, include: "" }
+          - { target: aarch64-apple-darwin, os: macos-latest, cargo: cargo, include: "" }
+          - { target: aarch64-apple-ios, os: macos-latest, cargo: cargo, include: "--package api " }
+          - { target: aarch64-linux-android, os: ubuntu-latest, cargo: cross, include: "--package api " }
+        modules:
+          - rust: { components: [clippy], targets: ["${{ matrix.target }}"] }
+        steps:
+          - linux-deps: { packages: libgtk-3-dev webkit2gtk-4.1 libayatana-appindicator3-dev }
+            if: matrix.target == 'x86_64-unknown-linux-gnu'
+          - modules: all
+          - name: Install cross
+            if: matrix.cargo == 'cross'
+            uses: taiki-e/install-action@v2
+            with: { tool: cross@0.2.5 }
+          - run: ${{ matrix.cargo }} clippy --target ${{ matrix.target }} ${{ matrix.include }}--all-targets --all-features -- -D warnings
+
+      test-cli-rs:
+        extends: [rust, cli]
+        image: ${{ matrix.os }}
+        matrix:
+          - { target: x86_64-pc-windows-msvc, os: windows-latest, args: "" }
+          - { target: aarch64-pc-windows-msvc, os: windows-latest, args: --no-default-features --features native-tls-vendored }
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-latest, args: "" }
+          - { target: x86_64-apple-darwin, os: macos-latest, args: "" }
+        modules:
+          - rust: { toolchain: "1.92", targets: ["${{ matrix.target }}"] }
+        steps:
+          - linux-deps: { packages: libgtk-3-dev webkit2gtk-4.1 libayatana-appindicator3-dev librsvg2-dev }
+            if: matrix.os == 'ubuntu-latest'
+          - modules: all
+          - name: test CLI
+            run: cargo test -p tauri-cli ${{ matrix.args }}
+
+      test-cli-js:
+        extends: [rust, cli, js]
+        inputs: [/packages/cli]
+        image: ${{ matrix.os }}
+        matrix:
+          os: [ubuntu-latest, macos-latest, windows-latest]
+        modules:
+          - rust: { toolchain: "1.92" }
+          - node: { version: lts/* }
+        steps:
+          - linux-deps: { packages: webkit2gtk-4.1 libayatana-appindicator3-dev librsvg2-dev }
+            if: matrix.os == 'ubuntu-latest'
+          - modules: all
+          - name: test
+            timeout-minutes: 30
+            working-directory: packages/cli
+            run: |
+              pnpm build:debug
+              pnpm test
+
+      test-bundler:
+        extends: rust
+        inputs: [Cargo.toml, /Cargo.lock, /.cargo, /crates/tauri-bundler, /crates/tauri-utils, /crates/tauri-macos-sign]
+        image: ${{ matrix.os }}
+        matrix:
+          os: [ubuntu-latest, macos-latest, windows-latest]
+        modules:
+          - rust: { toolchain: "1.92" }
+        steps:
+          - modules: all
+          - name: test
+            run: cargo test -p tauri-bundler
+
+      test-android:
+        extends: [rust, core, cli, js, e2e]
+        strict_inputs: false # its pnpm scripts reach tauri's CLI script; see the e2e template
+        image: ${{ matrix.os }}
+        matrix:
+          os: [ubuntu-latest, macos-latest, windows-latest]
+        modules:
+          - rust: { toolchain: "1.92" }
+          - node: { version: lts/* }
+        steps:
+          - modules: all
+          - ndk: {}
+          - name: build and install CLI
+            run: cargo install tauri-cli --path ./crates/tauri-cli/ --locked --debug --target-dir target
+          - name: build Tauri API
+            working-directory: ./packages/api
+            run: pnpm build
+          - name: init Android Studio project
+            working-directory: ./examples/api
+            run: cargo tauri android init
+          - name: build APK
+            working-directory: ./examples/api
+            run: cargo tauri android build
+
+      test-api-e2e:
+        extends: [rust, core, cli, js, e2e]
+        strict_inputs: false # its pnpm scripts reach tauri's CLI script; see the e2e template
+        image: ${{ matrix.os }}
+        matrix:
+          os: [ubuntu-latest, windows-latest, macos-latest]
+        env:
+          CARGO_INCREMENTAL: "0"
+          HAS_CN_API_KEY: ${{ secrets.TAURI_E2E_CN_API_KEY != '' }}
+          E2E_SPEC_RETRIES: "1"
+        modules:
+          - rust: { toolchain: "1.92" }
+          - node: { version: lts/* }
+        steps:
+          - linux-deps:
+              packages: libwebkit2gtk-4.1-dev webkitgtk-webdriver libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev xvfb fluxbox
+            if: matrix.os == 'ubuntu-latest'
+          - name: drop the desktop portal
+            if: matrix.os == 'ubuntu-latest'
+            run: sudo rm -f /usr/share/dbus-1/services/org.freedesktop.portal.Desktop.service
+          - name: install msedgedriver (Windows)
+            if: matrix.os == 'windows-latest'
+            shell: pwsh
+            trust_inputs: downloads the msedgedriver that matches the runner's WebView2, a tool outside the project
+            run: |
+              $ProgressPreference = 'SilentlyContinue'
+              $client = 'Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+              $version = @(
+                "HKLM:\SOFTWARE\WOW6432Node\$client",
+                "HKLM:\SOFTWARE\$client",
+                "HKCU:\SOFTWARE\WOW6432Node\$client",
+                "HKCU:\SOFTWARE\$client"
+              ) | ForEach-Object { (Get-ItemProperty -Path $_ -ErrorAction SilentlyContinue).pv } | Where-Object { $_ } | Select-Object -First 1
+              if (-not $version) { throw 'no WebView2 runtime found in the registry' }
+              $dir = Join-Path $env:RUNNER_TEMP 'msedgedriver'
+              New-Item -ItemType Directory -Force -Path $dir | Out-Null
+              Invoke-WebRequest "https://msedgedriver.microsoft.com/$version/edgedriver_win64.zip" -OutFile "$dir\edgedriver.zip"
+              Expand-Archive "$dir\edgedriver.zip" -DestinationPath $dir -Force
+              Write-Host "WebView2 $version; $(& "$dir\msedgedriver.exe" --version)"
+              $dir >> $env:GITHUB_PATH
+          - modules: all
+          - run: pnpm build:api
+          - run: pnpm build:cli:debug
+          - name: run e2e tests (Linux)
+            if: matrix.os == 'ubuntu-latest'
+            timeout-minutes: 45
+            run: |
+              xvfb-run --auto-servernum -- bash -c '
+                fluxbox >/dev/null 2>&1 &
+                sleep 1
+                pnpm test:api-e2e
+              '
+          - name: run e2e tests (Windows)
+            if: matrix.os == 'windows-latest'
+            timeout-minutes: 45
+            shell: pwsh
+            trust_inputs: gsudo from winget runs the suite at medium integrity
+            run: |
+              winget install gerardog.gsudo --accept-source-agreements --accept-package-agreements
+              icacls "$env:GITHUB_WORKSPACE" /grant "Everyone:(OI)(CI)F"
+              sudo --integrity Medium pnpm test:api-e2e
+          - name: run e2e tests (macOS)
+            if: matrix.os == 'macos-latest' && env.HAS_CN_API_KEY == 'true'
+            timeout-minutes: 45
+            env:
+              CN_API_KEY: ${{ secrets.TAURI_E2E_CN_API_KEY }}
+            run: pnpm test:api-e2e
+          - name: collect app crash reports (macOS)
+            if: matrix.os == 'macos-latest' && failure()
+            run: .scripts/ci/collect-macos-crash-reports.sh "$RUNNER_TEMP/crash-reports"
+          - name: upload app crash reports (macOS)
+            if: matrix.os == 'macos-latest' && failure()
+            uses: actions/upload-artifact@v7
+            with:
+              name: macos-crash-reports
+              path: ${{ runner.temp }}/crash-reports
+              if-no-files-found: ignore
+
+      test-api-e2e-android:
+        extends: [rust, core, cli, js, e2e]
+        strict_inputs: false # its pnpm scripts reach tauri's CLI script; see the e2e template
+        env:
+          CARGO_INCREMENTAL: "0"
+          E2E_ANDROID_TARGET: x86_64
+        modules:
+          - rust: { toolchain: "1.92", targets: [x86_64-linux-android] }
+          - node: { version: lts/* }
+        steps:
+          - modules: all
+          - ndk: {}
+          - name: enable KVM
+            trust_inputs: lets the emulator use the runner's KVM device
+            run: |
+              echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+              sudo udevadm control --reload-rules
+              sudo udevadm trigger --name-match=kvm
+          - run: pnpm build:api
+          - run: pnpm build:cli:debug
+          - name: build the APK
+            working-directory: ./examples/api
+            run: |
+              pnpm tauri android init --ci --skip-targets-install
+              pnpm tauri android build --debug --apk --target $E2E_ANDROID_TARGET
+          - name: run e2e tests
+            uses: reactivecircus/android-emulator-runner@v2
+            timeout-minutes: 60
+            with:
+              api-level: 35
+              arch: x86_64
+              target: google_apis
+              profile: pixel_6
+              emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+              disable-animations: true
+              script: E2E_SKIP_BUILD=1 E2E_SPEC_RETRIES=1 pnpm test:api-e2e:android
+          - name: upload appium logs
+            if: failure()
+            uses: actions/upload-artifact@v7
+            with: { name: android-appium-logs, path: packages/api-e2e/logs, if-no-files-found: ignore }
+
+      test-api-e2e-ios:
+        extends: [rust, core, cli, js, e2e]
+        strict_inputs: false # its pnpm scripts reach tauri's CLI script; see the e2e template
+        image: macos-latest
+        env:
+          CARGO_INCREMENTAL: "0"
+        modules:
+          - rust: { toolchain: "1.92", targets: [aarch64-apple-ios-sim] }
+          - node: { version: lts/* }
+        steps:
+          - modules: all
+          - name: boot the iOS simulator
+            run: |
+              udid=$(xcrun simctl list devices available --json | jq -r '
+                .devices
+                | to_entries
+                | map(select(.key | contains(".iOS-")))
+                | sort_by(.key | capture("iOS-(?<major>[0-9]+)-(?<minor>[0-9]+)") | [(.major | tonumber), (.minor | tonumber)])
+                | reverse
+                | map(.value[] | select(.isAvailable and ((.deviceTypeIdentifier // .name) | contains("iPhone"))))
+                | .[0].udid
+              ')
+              echo "booting $udid"
+              xcrun simctl boot "$udid"
+              echo "E2E_IOS_DEVICE=$udid" >> "$GITHUB_ENV"
+          - name: download WebDriverAgent
+            working-directory: ./packages/api-e2e
+            env:
+              APPIUM_HOME: ${{ github.workspace }}/packages/api-e2e
+            run: |
+              pnpm exec appium driver run xcuitest download-wda -- --outdir "$RUNNER_TEMP/wda" --platform iOS --kind sim
+              echo "E2E_IOS_WDA=$RUNNER_TEMP/wda/WebDriverAgentRunner-Runner.app" >> "$GITHUB_ENV"
+          - run: pnpm build:api
+          - run: pnpm build:cli:debug
+          - name: build the simulator app
+            working-directory: ./examples/api
+            run: |
+              pnpm tauri ios init --ci --skip-targets-install
+              pnpm tauri ios build --debug --target aarch64-sim --no-sign
+          - name: wait for the simulator
+            run: xcrun simctl bootstatus "$E2E_IOS_DEVICE" -b
+          - name: run e2e tests
+            timeout-minutes: 60
+            env: { E2E_SKIP_BUILD: "1", E2E_SPEC_RETRIES: "1" }
+            run: pnpm test:api-e2e:ios
+          - name: upload appium logs
+            if: failure()
+            uses: actions/upload-artifact@v7
+            with: { name: ios-appium-logs, path: packages/api-e2e/logs, if-no-files-found: ignore }
+          - name: collect app crash reports
+            if: failure()
+            run: .scripts/ci/collect-macos-crash-reports.sh "$RUNNER_TEMP/crash-reports"
+          - name: upload app crash reports
+            if: failure()
+            uses: actions/upload-artifact@v7
+            with: { name: ios-crash-reports, path: "${{ runner.temp }}/crash-reports", if-no-files-found: ignore }
+
+      xcode-script:
+        extends: [rust, cli, js]
+        inputs: [/packages/cli, /.scripts/ci/xcode-script-resolution.mjs]
+        image: macos-latest
+        modules:
+          - rust: { toolchain: "1.92" }
+          - node: { version: lts/*, install: false }
+        steps:
+          - modules: all
+          - uses: denoland/setup-deno@v2
+            with: { deno-version: v2.x }
+          - name: build the CLI
+            trust_inputs: tauri's pnpm scripts can reach packages/cli/tauri.js, tauri's own CLI, which writes nothing to $GITHUB_ENV or $GITHUB_PATH
+            run: |
+              pnpm i --frozen-lockfile --filter @tauri-apps/cli
+              pnpm build:cli:debug
+              cargo build -p tauri-cli --bin cargo-tauri
+          - name: test
+            timeout-minutes: 20
+            run: node .scripts/ci/xcode-script-resolution.mjs
+
+      rustfmt:
+        inputs: ["*.rs", /rustfmt.toml, /.rustfmt.toml]
+        modules:
+          - rust: { components: [rustfmt], cache: false }
+        steps:
+          - modules: all
+          - run: cargo fmt --all -- --check
+
+      prettier:
+        extends: js
+        inputs:
+          include: ["**"]
+        modules:
+          - node: { version: lts/* }
+        steps:
+          - modules: all
+          - run: pnpm format:check
+
+      taplo:
+        github: { name: taplo (.toml files) }
+        inputs: ["*.toml", /.taplo.toml, /taplo.toml]
+        modules:
+          - rust: { cache: false, tools: [taplo-cli] }
+        steps:
+          - modules: all
+          - run: taplo fmt --check --diff
+
+      eslint:
+        extends: js
+        inputs: [/packages, /eslint.config.js]
+        modules:
+          - node: { version: lts/* }
+        steps:
+          - modules: all
+          - run: pnpm eslint:check
+
+      typescript:
+        extends: js
+        inputs: [/packages, /tsconfig.json]
+        modules:
+          - node: { version: lts/* }
+        steps:
+          - modules: all
+          - run: pnpm build
+            working-directory: packages/api
+            trust_inputs: tauri's pnpm scripts can reach packages/cli/tauri.js, tauri's own CLI, which writes nothing to $GITHUB_ENV or $GITHUB_PATH
+          - run: pnpm ts:check
+
+      # Regenerates the API bundle and fails on a diff.
+      check-api:
+        extends: js
+        inputs: [/packages/api, /crates/tauri/scripts]
+        modules:
+          - node: { version: lts/* }
+        steps:
+          - modules: all
+          - name: build api
+            run: pnpm build
+            working-directory: packages/api
+            trust_inputs: tauri's pnpm scripts can reach packages/cli/tauri.js, tauri's own CLI, which writes nothing to $GITHUB_ENV or $GITHUB_PATH
+          - name: check api
+            run: ./.scripts/ci/has-diff.sh
+
+      # Regenerates the config and ACL schemas and fails on a diff: the generator's build script reads tauri-utils and
+      # the CLI's version metadata, and writes the schemas and the CLI's copy of the config schema.
+      check-schema:
+        inputs:
+          - Cargo.toml
+          - /Cargo.lock
+          - /.cargo
+          - /crates/tauri-schema-generator
+          - /crates/tauri-utils
+          - /crates/tauri-cli/metadata-v2.json
+          - /crates/tauri-cli/config.schema.json
+        modules:
+          - rust: {}
+        steps:
+          - linux-deps: { packages: libgtk-3-dev }
+          - modules: all
+          - name: generate schemas
+            run: cargo build -p tauri-schema-generator
+          - name: check schemas
+            run: ./.scripts/ci/has-diff.sh
+      audit-rust: { extends: audit-rust, steps: [modules: all, audit-rust: {}] }
+      audit-js: { extends: audit-js, steps: [modules: all, audit-js: {}] }
+      cargo-vet:
+        extends: cargo-vet
+        triggers: { pushes: [dev], manual: true }
+        steps: [modules: all, cargo-vet: {}]
+
+  # The advisory databases and toolchains move without a commit, so these run every time.
+  scheduled:
+    strict_inputs: false # a scheduled run runs every job, so nothing here skips
+    triggers:
+      schedules:
+        - { name: daily, cron: "0 0 * * *" }
+        - { name: weekly, cron: "0 6 * * 1" }
+      manual: true
+    github:
+      permissions: { contents: read }
+    jobs:
+      audit-rust-daily: { extends: audit-rust, triggers: { schedules: [daily], manual: true }, steps: [modules: all, audit-rust: {}] }
+      audit-js-daily: { extends: audit-js, triggers: { schedules: [daily], manual: true }, steps: [modules: all, audit-js: {}] }
+      cargo-vet-daily: { extends: cargo-vet, triggers: { schedules: [daily], manual: true }, steps: [modules: all, cargo-vet: {}] }
+      xcode-script-latest:
+        extends: [rust, cli, js]
+        inputs: [/packages/cli, /.scripts/ci/xcode-script-resolution.mjs]
+        triggers: { schedules: [weekly], manual: true }
+        image: macos-latest
+        modules:
+          - rust: { toolchain: "1.92" }
+          - node: { version: lts/*, install: false }
+        steps:
+          - modules: all
+          - uses: denoland/setup-deno@v2
+            with: { deno-version: v2.x }
+          - name: build the CLI
+            run: |
+              pnpm i --frozen-lockfile --filter @tauri-apps/cli
+              pnpm build:cli:debug
+              cargo build -p tauri-cli --bin cargo-tauri
+          - name: test against the latest Xcode project format
+            timeout-minutes: 20
+            run: node .scripts/ci/xcode-script-resolution.mjs --latest
