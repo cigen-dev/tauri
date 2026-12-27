@@ -34,7 +34,7 @@ templates:
       - /crates/tauri-macos-sign
       - /crates/tauri-utils
   js:
-    inputs: &js [/package.json, /pnpm-lock.yaml, /pnpm-workspace.yaml, /.npmrc]
+    inputs: &js [/package.json, /pnpm-lock.yaml, /pnpm-workspace.yaml]
   # Everything the end-to-end apps build from: the API package, the CLI, the example app and the core crates. Their
   # pnpm scripts reach packages/cli/tauri.js, which cigen can't read, so those jobs set `strict_inputs: false`: the
   # script runs tauri's own CLI, built from these inputs, and nothing in tauri writes $GITHUB_ENV or $GITHUB_PATH.
@@ -447,7 +447,7 @@ workflows:
             run: node .scripts/ci/xcode-script-resolution.mjs
 
       rustfmt:
-        inputs: ["*.rs", /rustfmt.toml, /.rustfmt.toml]
+        inputs: ["*.rs", rustfmt.toml]
         modules:
           - rust: { components: [rustfmt], cache: false }
         steps:
@@ -456,8 +456,7 @@ workflows:
 
       prettier:
         extends: js
-        inputs:
-          include: ["**"]
+        inputs: ["**"] # prettier checks every file .prettierignore leaves in
         modules:
           - node: { version: lts/* }
         steps:
@@ -466,7 +465,7 @@ workflows:
 
       taplo:
         github: { name: taplo (.toml files) }
-        inputs: ["*.toml", /.taplo.toml, /taplo.toml]
+        inputs: ["*.toml"]
         modules:
           - rust: { cache: false, tools: [taplo-cli] }
         steps:
@@ -475,7 +474,7 @@ workflows:
 
       eslint:
         extends: js
-        inputs: [/packages, /eslint.config.js]
+        inputs: [/packages]
         modules:
           - node: { version: lts/* }
         steps:
@@ -484,7 +483,7 @@ workflows:
 
       typescript:
         extends: js
-        inputs: [/packages, /tsconfig.json]
+        inputs: [/packages]
         modules:
           - node: { version: lts/* }
         steps:
