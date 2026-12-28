@@ -186,12 +186,12 @@ jobs:
       run: |
         cd "$GITHUB_WORKSPACE" || exit 1
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        85ad0b0941566794abd6ff4eef62259ee5cf7b0167f004aff4311551187c3a39  .github/cigen/install.sh
+        27c6179525d3d9fb32262ba69fd7ae82a09de1185a3b9feffba612f2583568f0  .github/cigen/install.sh
         E
       shell: bash
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Hash the planned jobs
       id: hashes
@@ -235,23 +235,23 @@ jobs:
           --github-job 'test-cli-js-windows-latest#20:test-cli-js=27fd6bc0a7b68d6d@c97391b33d287e06' \
           --github-matrix 'test-cli-js-windows-latest={"os":"windows-latest"}' \
           --github-windows-job test-cli-js-windows-latest \
-          --github-job 'test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest#21:test-cli-rs=e54eaf11a7d71a90@0f2ab04611c2eaba' \
-          --github-matrix 'test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest={"args":"--no-default-features --features native-tls-vendored","os":"windows-latest","target":"aarch64-pc-windows-msvc"}' \
-          --github-windows-job test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest \
+          --github-job 'test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d#21:test-cli-rs=e54eaf11a7d71a90@0f2ab04611c2eaba' \
+          --github-matrix 'test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d={"args":"--no-default-features --features native-tls-vendored","os":"windows-latest","target":"aarch64-pc-windows-msvc"}' \
+          --github-windows-job test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d \
           --github-job 'test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu#22:test-cli-rs=53855e2cb5b4e4c0@0f2ab04611c2eaba' \
           --github-matrix 'test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu={"args":"","os":"ubuntu-latest","target":"x86_64-unknown-linux-gnu"}' \
           --github-job 'test-cli-rs--windows-latest-x86_64-pc-windows-msvc#23:test-cli-rs=32f809314892fe11@0f2ab04611c2eaba' \
           --github-matrix 'test-cli-rs--windows-latest-x86_64-pc-windows-msvc={"args":"","os":"windows-latest","target":"x86_64-pc-windows-msvc"}' \
           --github-windows-job test-cli-rs--windows-latest-x86_64-pc-windows-msvc \
-          --github-job 'test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest#24:test-core=c6a06514819d375b@2060dfe735802596' \
-          --github-matrix 'test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest={"args":"--all-features","cargo":"cross","full":"false","os":"ubuntu-latest","target":"aarch64-linux-android","tauri":"build","utils":"build --lib --bins --tests"}' \
+          --github-job 'test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc#24:test-core=c6a06514819d375b@2060dfe735802596' \
+          --github-matrix 'test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc={"args":"--all-features","cargo":"cross","full":"false","os":"ubuntu-latest","target":"aarch64-linux-android","tauri":"build","utils":"build --lib --bins --tests"}' \
           --github-job 'test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu#25:test-core=53855e2cb5b4e4c0@2060dfe735802596' \
           --github-matrix 'test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu={"args":"--all-features","cargo":"cargo","full":"true","os":"ubuntu-latest","target":"x86_64-unknown-linux-gnu","tauri":"test","utils":"test"}' \
           --github-job 'test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc#26:test-core=32f809314892fe11@2060dfe735802596' \
           --github-matrix 'test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc={"args":"--all-features","cargo":"cargo","full":"true","os":"windows-latest","target":"x86_64-pc-windows-msvc","tauri":"test","utils":"test"}' \
           --github-windows-job test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc \
-          --github-job 'test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest#27:test-core=c6a06514819d375b@2060dfe735802596' \
-          --github-matrix 'test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest={"args":"--no-default-features","cargo":"cross","full":"false","os":"ubuntu-latest","target":"aarch64-linux-android","tauri":"check","utils":"build --lib --bins --tests"}' \
+          --github-job 'test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761#27:test-core=c6a06514819d375b@2060dfe735802596' \
+          --github-matrix 'test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761={"args":"--no-default-features","cargo":"cross","full":"false","os":"ubuntu-latest","target":"aarch64-linux-android","tauri":"check","utils":"build --lib --bins --tests"}' \
           --github-job 'test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu#28:test-core=53855e2cb5b4e4c0@2060dfe735802596' \
           --github-matrix 'test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu={"args":"--no-default-features","cargo":"cargo","full":"false","os":"ubuntu-latest","target":"x86_64-unknown-linux-gnu","tauri":"check","utils":"test"}' \
           --github-job 'test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc#29:test-core=32f809314892fe11@2060dfe735802596' \
@@ -448,14 +448,14 @@ jobs:
         path: ~/.cache/cigen/skip-cache/test-cli-js-windows-latest
         key: cigen/1/0/test-cli-js-windows-latest/${{ steps.hashes.outputs.hash_20 }}
         lookup-only: true
-    - name: Look up test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest
+    - name: Look up test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d
       id: lookup_21
       if: ${{ env.ACT != 'true' }}
       continue-on-error: true
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ~/.cache/cigen/skip-cache/test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest
-        key: cigen/1/0/test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest/${{ steps.hashes.outputs.hash_21 }}
+        path: ~/.cache/cigen/skip-cache/test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d
+        key: cigen/1/0/test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d/${{ steps.hashes.outputs.hash_21 }}
         lookup-only: true
     - name: Look up test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu
       id: lookup_22
@@ -475,14 +475,14 @@ jobs:
         path: ~/.cache/cigen/skip-cache/test-cli-rs--windows-latest-x86_64-pc-windows-msvc
         key: cigen/1/0/test-cli-rs--windows-latest-x86_64-pc-windows-msvc/${{ steps.hashes.outputs.hash_23 }}
         lookup-only: true
-    - name: Look up test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest
+    - name: Look up test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc
       id: lookup_24
       if: ${{ env.ACT != 'true' }}
       continue-on-error: true
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ~/.cache/cigen/skip-cache/test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest
-        key: cigen/1/0/test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest/${{ steps.hashes.outputs.hash_24 }}
+        path: ~/.cache/cigen/skip-cache/test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc
+        key: cigen/1/0/test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc/${{ steps.hashes.outputs.hash_24 }}
         lookup-only: true
     - name: Look up test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu
       id: lookup_25
@@ -502,14 +502,14 @@ jobs:
         path: ~/.cache/cigen/skip-cache/test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc
         key: cigen/1/0/test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc/${{ steps.hashes.outputs.hash_26 }}
         lookup-only: true
-    - name: Look up test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest
+    - name: Look up test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761
       id: lookup_27
       if: ${{ env.ACT != 'true' }}
       continue-on-error: true
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ~/.cache/cigen/skip-cache/test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest
-        key: cigen/1/0/test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest/${{ steps.hashes.outputs.hash_27 }}
+        path: ~/.cache/cigen/skip-cache/test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761
+        key: cigen/1/0/test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761/${{ steps.hashes.outputs.hash_27 }}
         lookup-only: true
     - name: Look up test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu
       id: lookup_28
@@ -644,20 +644,20 @@ jobs:
           --hit "test-cli-js-ubuntu-latest=$CIGEN_PLANNED_19" \
           --github-job test-cli-js-windows-latest#20 \
           --hit "test-cli-js-windows-latest=$CIGEN_PLANNED_20" \
-          --github-job test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest#21 \
-          --hit "test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest=$CIGEN_PLANNED_21" \
+          --github-job test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d#21 \
+          --hit "test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d=$CIGEN_PLANNED_21" \
           --github-job test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu#22 \
           --hit "test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu=$CIGEN_PLANNED_22" \
           --github-job test-cli-rs--windows-latest-x86_64-pc-windows-msvc#23 \
           --hit "test-cli-rs--windows-latest-x86_64-pc-windows-msvc=$CIGEN_PLANNED_23" \
-          --github-job test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest#24 \
-          --hit "test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest=$CIGEN_PLANNED_24" \
+          --github-job test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc#24 \
+          --hit "test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc=$CIGEN_PLANNED_24" \
           --github-job test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu#25 \
           --hit "test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu=$CIGEN_PLANNED_25" \
           --github-job test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc#26 \
           --hit "test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc=$CIGEN_PLANNED_26" \
-          --github-job test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest#27 \
-          --hit "test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest=$CIGEN_PLANNED_27" \
+          --github-job test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761#27 \
+          --hit "test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761=$CIGEN_PLANNED_27" \
           --github-job test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu#28 \
           --hit "test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu=$CIGEN_PLANNED_28" \
           --github-job test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc#29 \
@@ -673,9 +673,9 @@ jobs:
           --always "test-cli-js-macos-latest=its runner doesn't fix an architecture (a self-hosted label set without \`X64\` or \`ARM64\`, a runner group, a label cigen doesn't know, \`runner_platform\` without one, or \`macos-latest\`), and a planned pass names none, so a pass from one architecture would skip the job on the other; it checks its own pass, whose key names the architecture (add \`X64\` or \`ARM64\` to its labels or the architecture to \`runner_platform\`, such as \`linux-x64\`, or pin the macOS version, such as \`macos-15\`, to plan it)" \
           --always "test-cli-rs--macos-latest-x86_64-apple-darwin=its runner doesn't fix an architecture (a self-hosted label set without \`X64\` or \`ARM64\`, a runner group, a label cigen doesn't know, \`runner_platform\` without one, or \`macos-latest\`), and a planned pass names none, so a pass from one architecture would skip the job on the other; it checks its own pass, whose key names the architecture (add \`X64\` or \`ARM64\` to its labels or the architecture to \`runner_platform\`, such as \`linux-x64\`, or pin the macOS version, such as \`macos-15\`, to plan it)" \
           --always "test-core---all-features-aarch64-apple-darwin-cargo-macos-latest-test-test-true=its runner doesn't fix an architecture (a self-hosted label set without \`X64\` or \`ARM64\`, a runner group, a label cigen doesn't know, \`runner_platform\` without one, or \`macos-latest\`), and a planned pass names none, so a pass from one architecture would skip the job on the other; it checks its own pass, whose key names the architecture (add \`X64\` or \`ARM64\` to its labels or the architecture to \`runner_platform\`, such as \`linux-x64\`, or pin the macOS version, such as \`macos-15\`, to plan it)" \
-          --always "test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--tests-cargo-false-macos-latest=its runner doesn't fix an architecture (a self-hosted label set without \`X64\` or \`ARM64\`, a runner group, a label cigen doesn't know, \`runner_platform\` without one, or \`macos-latest\`), and a planned pass names none, so a pass from one architecture would skip the job on the other; it checks its own pass, whose key names the architecture (add \`X64\` or \`ARM64\` to its labels or the architecture to \`runner_platform\`, such as \`linux-x64\`, or pin the macOS version, such as \`macos-15\`, to plan it)" \
+          --always "test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--test-bc9bbade03=its runner doesn't fix an architecture (a self-hosted label set without \`X64\` or \`ARM64\`, a runner group, a label cigen doesn't know, \`runner_platform\` without one, or \`macos-latest\`), and a planned pass names none, so a pass from one architecture would skip the job on the other; it checks its own pass, whose key names the architecture (add \`X64\` or \`ARM64\` to its labels or the architecture to \`runner_platform\`, such as \`linux-x64\`, or pin the macOS version, such as \`macos-15\`, to plan it)" \
           --always "test-core---no-default-features-aarch64-apple-darwin-cargo-check-false-macos-latest-test=its runner doesn't fix an architecture (a self-hosted label set without \`X64\` or \`ARM64\`, a runner group, a label cigen doesn't know, \`runner_platform\` without one, or \`macos-latest\`), and a planned pass names none, so a pass from one architecture would skip the job on the other; it checks its own pass, whose key names the architecture (add \`X64\` or \`ARM64\` to its labels or the architecture to \`runner_platform\`, such as \`linux-x64\`, or pin the macOS version, such as \`macos-15\`, to plan it)" \
-          --always "test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tests-cargo-check-false-macos-latest=its runner doesn't fix an architecture (a self-hosted label set without \`X64\` or \`ARM64\`, a runner group, a label cigen doesn't know, \`runner_platform\` without one, or \`macos-latest\`), and a planned pass names none, so a pass from one architecture would skip the job on the other; it checks its own pass, whose key names the architecture (add \`X64\` or \`ARM64\` to its labels or the architecture to \`runner_platform\`, such as \`linux-x64\`, or pin the macOS version, such as \`macos-15\`, to plan it)" \
+          --always "test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tes-b0a94339e0=its runner doesn't fix an architecture (a self-hosted label set without \`X64\` or \`ARM64\`, a runner group, a label cigen doesn't know, \`runner_platform\` without one, or \`macos-latest\`), and a planned pass names none, so a pass from one architecture would skip the job on the other; it checks its own pass, whose key names the architecture (add \`X64\` or \`ARM64\` to its labels or the architecture to \`runner_platform\`, such as \`linux-x64\`, or pin the macOS version, such as \`macos-15\`, to plan it)" \
           --always "xcode-script=its runner doesn't fix an architecture (a self-hosted label set without \`X64\` or \`ARM64\`, a runner group, a label cigen doesn't know, \`runner_platform\` without one, or \`macos-latest\`), and a planned pass names none, so a pass from one architecture would skip the job on the other; it checks its own pass, whose key names the architecture (add \`X64\` or \`ARM64\` to its labels or the architecture to \`runner_platform\`, such as \`linux-x64\`, or pin the macOS version, such as \`macos-15\`, to plan it)"
       shell: bash
   audit-js:
@@ -690,9 +690,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -774,9 +774,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -858,9 +858,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -944,9 +944,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1035,9 +1035,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1131,16 +1131,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: clippy---package_api_-aarch64-apple-ios-cargo-macos-latest
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job clippy --base-dir . --modules-digest 8715b02f3ca58e97 --definition-digest 94f5337cca846b3b --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"cargo":"cargo","include":"--package api ","os":"macos-latest","target":"aarch64-apple-ios"}'
     - name: Install Rust toolchain
       run: |
@@ -1202,9 +1202,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1298,16 +1298,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: clippy--aarch64-apple-darwin-cargo-macos-latest
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job clippy --base-dir . --modules-digest c99bd12352aa0b36 --definition-digest 94f5337cca846b3b --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"cargo":"cargo","include":"","os":"macos-latest","target":"aarch64-apple-darwin"}'
     - name: Install Rust toolchain
       run: |
@@ -1369,9 +1369,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1461,9 +1461,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1547,9 +1547,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1634,9 +1634,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1721,9 +1721,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1802,9 +1802,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1893,16 +1893,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: test-android-macos-latest
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job test-android --base-dir . --modules-digest 27fd6bc0a7b68d6d --definition-digest 0912378f1ea962cf --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"os":"macos-latest"}'
     - name: Install Rust toolchain
       run: |
@@ -2021,9 +2021,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2161,9 +2161,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2312,9 +2312,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2473,16 +2473,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: test-api-e2e-ios
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job test-api-e2e-ios --base-dir . --modules-digest f9f19de81126a449 --definition-digest 93b1b7ae65923709 --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
     - name: Install Rust toolchain
       run: |
         cigen_rust_install() {
@@ -2640,16 +2640,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: test-api-e2e-macos-latest
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job test-api-e2e --base-dir . --modules-digest 27fd6bc0a7b68d6d --definition-digest df33d67890f501fb --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"os":"macos-latest"}'
     - name: Install Rust toolchain
       run: |
@@ -2770,9 +2770,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2926,9 +2926,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -3093,16 +3093,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: test-bundler-macos-latest
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job test-bundler --base-dir . --modules-digest 3a4765dbc2594f68 --definition-digest 790c0363a07ac665 --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"os":"macos-latest"}'
     - name: Install Rust toolchain
       run: |
@@ -3164,9 +3164,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -3252,9 +3252,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -3343,16 +3343,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: test-cli-js-macos-latest
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job test-cli-js --base-dir . --modules-digest 27fd6bc0a7b68d6d --definition-digest c97391b33d287e06 --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"os":"macos-latest"}'
     - name: Install Rust toolchain
       run: |
@@ -3457,9 +3457,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -3587,9 +3587,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -3700,7 +3700,7 @@ jobs:
       cigen_hash: ${{ steps.compute_hash.outputs.job_hash }}
       cigen_passed: ${{ steps.cigen_passed.outputs.cigen_passed }}
       cigen_unplanned: ${{ needs.cigen_plan.outputs.plan_20 == '' && 'true' || '' }}
-  test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest:
+  test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d:
     defaults:
       run:
         shell: bash
@@ -3713,9 +3713,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -3804,16 +3804,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: test-cli-rs--macos-latest-x86_64-apple-darwin
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job test-cli-rs --base-dir . --modules-digest 58e0c7baf3bcffb2 --definition-digest 0f2ab04611c2eaba --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"args":"","os":"macos-latest","target":"x86_64-apple-darwin"}'
     - name: Install Rust toolchain
       run: |
@@ -3875,9 +3875,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -3967,9 +3967,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -4059,16 +4059,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: test-core---all-features-aarch64-apple-darwin-cargo-macos-latest-test-test-true
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job test-core --base-dir . --modules-digest 82d77bd86e43f469 --definition-digest 2060dfe735802596 --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"args":"--all-features","cargo":"cargo","full":"true","os":"macos-latest","target":"aarch64-apple-darwin","tauri":"test","utils":"test"}'
     - name: Install Rust toolchain
       run: |
@@ -4129,7 +4129,7 @@ jobs:
         hash: ${{ steps.cigen.outputs.job_hash }}
         hit: ${{ steps.cigen.outputs.hit }}
         checked: 'true'
-  test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--tests-cargo-false-macos-latest:
+  test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--test-bc9bbade03:
     defaults:
       run:
         shell: bash
@@ -4146,16 +4146,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
-        job: test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--tests-cargo-false-macos-latest
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        job: test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--test-bc9bbade03
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job test-core --base-dir . --modules-digest 2f2e51edc282e244 --definition-digest 2060dfe735802596 --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"args":"--all-features","cargo":"cargo","full":"false","os":"macos-latest","target":"aarch64-apple-ios","tauri":"build","utils":"build --lib --bins --tests"}'
     - name: Install Rust toolchain
       run: |
@@ -4204,11 +4204,11 @@ jobs:
     - if: success() && steps.cigen.outputs.run != 'false'
       uses: ./.github/cigen/skip-end
       with:
-        job: test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--tests-cargo-false-macos-latest
+        job: test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--test-bc9bbade03
         hash: ${{ steps.cigen.outputs.job_hash }}
         hit: ${{ steps.cigen.outputs.hit }}
         checked: 'true'
-  test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest:
+  test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc:
     defaults:
       run:
         shell: bash
@@ -4227,9 +4227,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -4337,9 +4337,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -4443,9 +4443,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -4548,16 +4548,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: test-core---no-default-features-aarch64-apple-darwin-cargo-check-false-macos-latest-test
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job test-core --base-dir . --modules-digest 82d77bd86e43f469 --definition-digest 2060dfe735802596 --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"args":"--no-default-features","cargo":"cargo","full":"false","os":"macos-latest","target":"aarch64-apple-darwin","tauri":"check","utils":"test"}'
     - name: Install Rust toolchain
       run: |
@@ -4610,7 +4610,7 @@ jobs:
         hash: ${{ steps.cigen.outputs.job_hash }}
         hit: ${{ steps.cigen.outputs.hit }}
         checked: 'true'
-  test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tests-cargo-check-false-macos-latest:
+  test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tes-b0a94339e0:
     defaults:
       run:
         shell: bash
@@ -4627,16 +4627,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
-        job: test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tests-cargo-check-false-macos-latest
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        job: test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tes-b0a94339e0
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job test-core --base-dir . --modules-digest 2f2e51edc282e244 --definition-digest 2060dfe735802596 --matrix "$CIGEN_MATRIX" --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
         matrix: '{"args":"--no-default-features","cargo":"cargo","full":"false","os":"macos-latest","target":"aarch64-apple-ios","tauri":"check","utils":"build --lib --bins --tests"}'
     - name: Install Rust toolchain
       run: |
@@ -4685,11 +4685,11 @@ jobs:
     - if: success() && steps.cigen.outputs.run != 'false'
       uses: ./.github/cigen/skip-end
       with:
-        job: test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tests-cargo-check-false-macos-latest
+        job: test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tes-b0a94339e0
         hash: ${{ steps.cigen.outputs.job_hash }}
         hit: ${{ steps.cigen.outputs.hit }}
         checked: 'true'
-  test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest:
+  test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761:
     defaults:
       run:
         shell: bash
@@ -4708,9 +4708,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -4818,9 +4818,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -4918,9 +4918,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -5011,9 +5011,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.34
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.13.36
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -5105,16 +5105,16 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        b85f704fb7315a91381f82b42b3e0e1fabd8641f9b771e0511ed34bcaebd846b  .github/cigen/skip-start/action.yml
+        8b741847fdbd2658bee99054a383de97ba00a458064d86481ccb0877fc6c5e27  .github/cigen/skip-start/action.yml
         E
       shell: bash
     - id: cigen
       uses: ./.github/cigen/skip-start
       with:
         job: xcode-script
-        digest: c56025ec28a688efb09498e4825c93d81396612df8cef4fd8c112db167d9a227
+        digest: 4ad5a3c8a4b9fa2d631ef105edbf2459ce2e5f3d0b585124613f0235bdd3fae6
         hash-args: --job xcode-script --base-dir . --modules-digest 8e4c2057f2ced82e --definition-digest fb5e683d3f4982e1 --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json"
-        cigen-version: 0.13.34
+        cigen-version: 0.13.36
     - name: Install Rust toolchain
       run: |
         cigen_rust_install() {
@@ -5233,18 +5233,18 @@ jobs:
     - test-cli-js-macos-latest
     - test-cli-js-ubuntu-latest
     - test-cli-js-windows-latest
-    - test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest
+    - test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d
     - test-cli-rs--macos-latest-x86_64-apple-darwin
     - test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu
     - test-cli-rs--windows-latest-x86_64-pc-windows-msvc
     - test-core---all-features-aarch64-apple-darwin-cargo-macos-latest-test-test-true
-    - test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--tests-cargo-false-macos-latest
-    - test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest
+    - test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--test-bc9bbade03
+    - test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc
     - test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu
     - test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc
     - test-core---no-default-features-aarch64-apple-darwin-cargo-check-false-macos-latest-test
-    - test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tests-cargo-check-false-macos-latest
-    - test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest
+    - test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tes-b0a94339e0
+    - test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761
     - test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu
     - test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc
     - typescript
@@ -5261,10 +5261,10 @@ jobs:
         echo "## Skipping was off" >> "$GITHUB_STEP_SUMMARY"
         echo "cigen_plan made no plan for this run (it failed, was cancelled, timed out or didn't run), so skipping was off and the plan skipped no job. This check still judges the jobs' own results. Look at the cigen_plan job to get skipping back." >> "$GITHUB_STEP_SUMMARY"
       shell: bash
-    - name: Install cigen 0.13.34
+    - name: Install cigen 0.13.36
       run: |
         set -eu
-        version=0.13.34
+        version=0.13.36
         base="${CIGEN_RELEASE_URL:-https://github.com/DocSpring/cigen/releases/download}"
         system=$(uname -s)
         case "$system" in
@@ -5348,13 +5348,13 @@ jobs:
         CIGEN_HASH_18: ${{ ((needs.test-bundler-windows-latest.result == 'success' && needs.test-bundler-windows-latest.outputs.cigen_passed == 'true' && needs.test-bundler-windows-latest.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_18 == 'true' && needs.test-bundler-windows-latest.result == 'skipped')) && (needs.test-bundler-windows-latest.outputs.cigen_hash || needs.cigen_plan.outputs.hash_18) || '' }}
         CIGEN_HASH_19: ${{ ((needs.test-cli-js-ubuntu-latest.result == 'success' && needs.test-cli-js-ubuntu-latest.outputs.cigen_passed == 'true' && needs.test-cli-js-ubuntu-latest.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_19 == 'true' && needs.test-cli-js-ubuntu-latest.result == 'skipped')) && (needs.test-cli-js-ubuntu-latest.outputs.cigen_hash || needs.cigen_plan.outputs.hash_19) || '' }}
         CIGEN_HASH_20: ${{ ((needs.test-cli-js-windows-latest.result == 'success' && needs.test-cli-js-windows-latest.outputs.cigen_passed == 'true' && needs.test-cli-js-windows-latest.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_20 == 'true' && needs.test-cli-js-windows-latest.result == 'skipped')) && (needs.test-cli-js-windows-latest.outputs.cigen_hash || needs.cigen_plan.outputs.hash_20) || '' }}
-        CIGEN_HASH_21: ${{ ((needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest.result == 'success' && needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest.outputs.cigen_passed == 'true' && needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_21 == 'true' && needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest.result == 'skipped')) && (needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest.outputs.cigen_hash || needs.cigen_plan.outputs.hash_21) || '' }}
+        CIGEN_HASH_21: ${{ ((needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d.result == 'success' && needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d.outputs.cigen_passed == 'true' && needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_21 == 'true' && needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d.result == 'skipped')) && (needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d.outputs.cigen_hash || needs.cigen_plan.outputs.hash_21) || '' }}
         CIGEN_HASH_22: ${{ ((needs.test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu.result == 'success' && needs.test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu.outputs.cigen_passed == 'true' && needs.test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_22 == 'true' && needs.test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu.result == 'skipped')) && (needs.test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu.outputs.cigen_hash || needs.cigen_plan.outputs.hash_22) || '' }}
         CIGEN_HASH_23: ${{ ((needs.test-cli-rs--windows-latest-x86_64-pc-windows-msvc.result == 'success' && needs.test-cli-rs--windows-latest-x86_64-pc-windows-msvc.outputs.cigen_passed == 'true' && needs.test-cli-rs--windows-latest-x86_64-pc-windows-msvc.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_23 == 'true' && needs.test-cli-rs--windows-latest-x86_64-pc-windows-msvc.result == 'skipped')) && (needs.test-cli-rs--windows-latest-x86_64-pc-windows-msvc.outputs.cigen_hash || needs.cigen_plan.outputs.hash_23) || '' }}
-        CIGEN_HASH_24: ${{ ((needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest.result == 'success' && needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest.outputs.cigen_passed == 'true' && needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_24 == 'true' && needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest.result == 'skipped')) && (needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest.outputs.cigen_hash || needs.cigen_plan.outputs.hash_24) || '' }}
+        CIGEN_HASH_24: ${{ ((needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc.result == 'success' && needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc.outputs.cigen_passed == 'true' && needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_24 == 'true' && needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc.result == 'skipped')) && (needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc.outputs.cigen_hash || needs.cigen_plan.outputs.hash_24) || '' }}
         CIGEN_HASH_25: ${{ ((needs.test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu.result == 'success' && needs.test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu.outputs.cigen_passed == 'true' && needs.test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_25 == 'true' && needs.test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu.result == 'skipped')) && (needs.test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu.outputs.cigen_hash || needs.cigen_plan.outputs.hash_25) || '' }}
         CIGEN_HASH_26: ${{ ((needs.test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc.result == 'success' && needs.test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc.outputs.cigen_passed == 'true' && needs.test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_26 == 'true' && needs.test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc.result == 'skipped')) && (needs.test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc.outputs.cigen_hash || needs.cigen_plan.outputs.hash_26) || '' }}
-        CIGEN_HASH_27: ${{ ((needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest.result == 'success' && needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest.outputs.cigen_passed == 'true' && needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_27 == 'true' && needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest.result == 'skipped')) && (needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest.outputs.cigen_hash || needs.cigen_plan.outputs.hash_27) || '' }}
+        CIGEN_HASH_27: ${{ ((needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761.result == 'success' && needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761.outputs.cigen_passed == 'true' && needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_27 == 'true' && needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761.result == 'skipped')) && (needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761.outputs.cigen_hash || needs.cigen_plan.outputs.hash_27) || '' }}
         CIGEN_HASH_28: ${{ ((needs.test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu.result == 'success' && needs.test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu.outputs.cigen_passed == 'true' && needs.test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_28 == 'true' && needs.test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu.result == 'skipped')) && (needs.test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu.outputs.cigen_hash || needs.cigen_plan.outputs.hash_28) || '' }}
         CIGEN_HASH_29: ${{ ((needs.test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc.result == 'success' && needs.test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc.outputs.cigen_passed == 'true' && needs.test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc.outputs.cigen_hash != '') || (needs.cigen_plan.outputs.queued_29 == 'true' && needs.test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc.result == 'skipped')) && (needs.test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc.outputs.cigen_hash || needs.cigen_plan.outputs.hash_29) || '' }}
         CIGEN_HASH_30: ${{ needs.typescript.result == 'success' && needs.typescript.outputs.cigen_passed == 'true' && needs.typescript.outputs.cigen_hash != '' && (needs.typescript.outputs.cigen_hash || needs.cigen_plan.outputs.hash_30) || '' }}
@@ -5393,13 +5393,13 @@ jobs:
         [ -z "$CIGEN_HASH_18" ] || record test-bundler-windows-latest "$CIGEN_HASH_18" 18 queue
         [ -z "$CIGEN_HASH_19" ] || record test-cli-js-ubuntu-latest "$CIGEN_HASH_19" 19 queue
         [ -z "$CIGEN_HASH_20" ] || record test-cli-js-windows-latest "$CIGEN_HASH_20" 20 queue
-        [ -z "$CIGEN_HASH_21" ] || record test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest "$CIGEN_HASH_21" 21 queue
+        [ -z "$CIGEN_HASH_21" ] || record test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d "$CIGEN_HASH_21" 21 queue
         [ -z "$CIGEN_HASH_22" ] || record test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu "$CIGEN_HASH_22" 22 queue
         [ -z "$CIGEN_HASH_23" ] || record test-cli-rs--windows-latest-x86_64-pc-windows-msvc "$CIGEN_HASH_23" 23 queue
-        [ -z "$CIGEN_HASH_24" ] || record test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest "$CIGEN_HASH_24" 24 queue
+        [ -z "$CIGEN_HASH_24" ] || record test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc "$CIGEN_HASH_24" 24 queue
         [ -z "$CIGEN_HASH_25" ] || record test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu "$CIGEN_HASH_25" 25 queue
         [ -z "$CIGEN_HASH_26" ] || record test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc "$CIGEN_HASH_26" 26 queue
-        [ -z "$CIGEN_HASH_27" ] || record test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest "$CIGEN_HASH_27" 27 queue
+        [ -z "$CIGEN_HASH_27" ] || record test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761 "$CIGEN_HASH_27" 27 queue
         [ -z "$CIGEN_HASH_28" ] || record test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu "$CIGEN_HASH_28" 28 queue
         [ -z "$CIGEN_HASH_29" ] || record test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc "$CIGEN_HASH_29" 29 queue
         [ -z "$CIGEN_HASH_30" ] || record typescript "$CIGEN_HASH_30" 30
@@ -5551,13 +5551,13 @@ jobs:
       with:
         path: ~/.cache/cigen/skip-cache/test-cli-js-windows-latest
         key: cigen/1/0/test-cli-js-windows-latest/${{ steps.cigen_record.outputs.hash_20 }}
-    - name: Save test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest
+    - name: Save test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d
       if: steps.cigen_record.outputs.hash_21 != ''
       continue-on-error: true
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ~/.cache/cigen/skip-cache/test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest
-        key: cigen/1/0/test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest/${{ steps.cigen_record.outputs.hash_21 }}
+        path: ~/.cache/cigen/skip-cache/test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d
+        key: cigen/1/0/test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d/${{ steps.cigen_record.outputs.hash_21 }}
     - name: Save test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu
       if: steps.cigen_record.outputs.hash_22 != ''
       continue-on-error: true
@@ -5572,13 +5572,13 @@ jobs:
       with:
         path: ~/.cache/cigen/skip-cache/test-cli-rs--windows-latest-x86_64-pc-windows-msvc
         key: cigen/1/0/test-cli-rs--windows-latest-x86_64-pc-windows-msvc/${{ steps.cigen_record.outputs.hash_23 }}
-    - name: Save test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest
+    - name: Save test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc
       if: steps.cigen_record.outputs.hash_24 != ''
       continue-on-error: true
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ~/.cache/cigen/skip-cache/test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest
-        key: cigen/1/0/test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest/${{ steps.cigen_record.outputs.hash_24 }}
+        path: ~/.cache/cigen/skip-cache/test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc
+        key: cigen/1/0/test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc/${{ steps.cigen_record.outputs.hash_24 }}
     - name: Save test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu
       if: steps.cigen_record.outputs.hash_25 != ''
       continue-on-error: true
@@ -5593,13 +5593,13 @@ jobs:
       with:
         path: ~/.cache/cigen/skip-cache/test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc
         key: cigen/1/0/test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc/${{ steps.cigen_record.outputs.hash_26 }}
-    - name: Save test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest
+    - name: Save test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761
       if: steps.cigen_record.outputs.hash_27 != ''
       continue-on-error: true
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ~/.cache/cigen/skip-cache/test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest
-        key: cigen/1/0/test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest/${{ steps.cigen_record.outputs.hash_27 }}
+        path: ~/.cache/cigen/skip-cache/test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761
+        key: cigen/1/0/test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761/${{ steps.cigen_record.outputs.hash_27 }}
     - name: Save test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu
       if: steps.cigen_record.outputs.hash_28 != ''
       continue-on-error: true
@@ -5636,7 +5636,7 @@ jobs:
         CIGEN_GATE_PLANNER: ${{ needs.cigen_plan.result }}
         CIGEN_GATE_PLANS: ${{ needs.cigen_plan.outputs.plans }}
         CIGEN_GATE_OWN: ${{ format('{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21},{22},{23},{24},{25},{26},{27},{28},{29},{30},{31},{32},{33},{34},{35},{36},{37},{38},{39},{40},{41},{42},{43}', '-', '-', format('{0}{1}{2}', (true && (((github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') && github.ref == 'refs/heads/dev') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') && github.ref == 'refs/heads/dev') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'push' && startsWith(github.ref, 'refs/heads/') && github.ref == 'refs/heads/dev') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), format('{0}{1}{2}', (true && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), format('{0}{1}{2}', (true && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), '-', '-', '-', '-', '-', format('{0}{1}{2}', (true && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), format('{0}{1}{2}', (true && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), format('{0}{1}{2}', (true && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), format('{0}{1}{2}', (true && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), format('{0}{1}{2}', (true && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), format('{0}{1}{2}', (true && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), format('{0}{1}{2}', (true && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', format('{0}{1}{2}', (true && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f', (false && (((github.event_name == 'pull_request' || github.event_name == 'merge_group') || github.event_name == 'workflow_dispatch'))) && 't' || 'f'), '-') }}
-        CIGEN_GATE_RESULTS: ${{ format('{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21},{22},{23},{24},{25},{26},{27},{28},{29},{30},{31},{32},{33},{34},{35},{36},{37},{38},{39},{40},{41},{42},{43}', needs.audit-js.result, needs.audit-rust.result, needs.cargo-vet.result, needs.check-api.result, needs.check-schema.result, needs.clippy---package_api_-aarch64-apple-ios-cargo-macos-latest.result, needs.clippy---package_api_-aarch64-linux-android-cross-ubuntu-latest.result, needs.clippy--aarch64-apple-darwin-cargo-macos-latest.result, needs.clippy--cargo-ubuntu-latest-x86_64-unknown-linux-gnu.result, needs.clippy--cargo-windows-latest-x86_64-pc-windows-msvc.result, needs.eslint.result, needs.prettier.result, needs.rustfmt.result, needs.taplo.result, needs.test-android-macos-latest.result, needs.test-android-ubuntu-latest.result, needs.test-android-windows-latest.result, needs.test-api-e2e-android.result, needs.test-api-e2e-ios.result, needs.test-api-e2e-macos-latest.result, needs.test-api-e2e-ubuntu-latest.result, needs.test-api-e2e-windows-latest.result, needs.test-bundler-macos-latest.result, needs.test-bundler-ubuntu-latest.result, needs.test-bundler-windows-latest.result, needs.test-cli-js-macos-latest.result, needs.test-cli-js-ubuntu-latest.result, needs.test-cli-js-windows-latest.result, needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest.result, needs.test-cli-rs--macos-latest-x86_64-apple-darwin.result, needs.test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu.result, needs.test-cli-rs--windows-latest-x86_64-pc-windows-msvc.result, needs.test-core---all-features-aarch64-apple-darwin-cargo-macos-latest-test-test-true.result, needs.test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--tests-cargo-false-macos-latest.result, needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest.result, needs.test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu.result, needs.test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc.result, needs.test-core---no-default-features-aarch64-apple-darwin-cargo-check-false-macos-latest-test.result, needs.test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tests-cargo-check-false-macos-latest.result, needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest.result, needs.test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu.result, needs.test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc.result, needs.typescript.result, needs.xcode-script.result) }}
+        CIGEN_GATE_RESULTS: ${{ format('{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21},{22},{23},{24},{25},{26},{27},{28},{29},{30},{31},{32},{33},{34},{35},{36},{37},{38},{39},{40},{41},{42},{43}', needs.audit-js.result, needs.audit-rust.result, needs.cargo-vet.result, needs.check-api.result, needs.check-schema.result, needs.clippy---package_api_-aarch64-apple-ios-cargo-macos-latest.result, needs.clippy---package_api_-aarch64-linux-android-cross-ubuntu-latest.result, needs.clippy--aarch64-apple-darwin-cargo-macos-latest.result, needs.clippy--cargo-ubuntu-latest-x86_64-unknown-linux-gnu.result, needs.clippy--cargo-windows-latest-x86_64-pc-windows-msvc.result, needs.eslint.result, needs.prettier.result, needs.rustfmt.result, needs.taplo.result, needs.test-android-macos-latest.result, needs.test-android-ubuntu-latest.result, needs.test-android-windows-latest.result, needs.test-api-e2e-android.result, needs.test-api-e2e-ios.result, needs.test-api-e2e-macos-latest.result, needs.test-api-e2e-ubuntu-latest.result, needs.test-api-e2e-windows-latest.result, needs.test-bundler-macos-latest.result, needs.test-bundler-ubuntu-latest.result, needs.test-bundler-windows-latest.result, needs.test-cli-js-macos-latest.result, needs.test-cli-js-ubuntu-latest.result, needs.test-cli-js-windows-latest.result, needs.test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d.result, needs.test-cli-rs--macos-latest-x86_64-apple-darwin.result, needs.test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu.result, needs.test-cli-rs--windows-latest-x86_64-pc-windows-msvc.result, needs.test-core---all-features-aarch64-apple-darwin-cargo-macos-latest-test-test-true.result, needs.test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--test-bc9bbade03.result, needs.test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc.result, needs.test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu.result, needs.test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc.result, needs.test-core---no-default-features-aarch64-apple-darwin-cargo-check-false-macos-latest-test.result, needs.test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tes-b0a94339e0.result, needs.test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761.result, needs.test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu.result, needs.test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc.result, needs.typescript.result, needs.xcode-script.result) }}
       run: |
         if [ "$CIGEN_GATE_INSTALLED" != true ]; then
           echo "::error title=cigen gate::cigen couldn't be installed on this runner, so the gate can't check the jobs' results: see the install step above"
@@ -5671,18 +5671,18 @@ jobs:
           --job 'test-cli-js-macos-latest=never*' \
           --job test-cli-js-ubuntu-latest=plan --planned test-cli-js-ubuntu-latest \
           --job test-cli-js-windows-latest=plan --planned test-cli-js-windows-latest \
-          --job test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest=plan --planned test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-pc-windows-msvc-windows-latest \
+          --job test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d=plan --planned test-cli-rs---no-default-features_--features_native-tls-vendored-aarch64-p-e464d2710d \
           --job 'test-cli-rs--macos-latest-x86_64-apple-darwin=never*' \
           --job test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu=plan --planned test-cli-rs--ubuntu-latest-x86_64-unknown-linux-gnu \
           --job test-cli-rs--windows-latest-x86_64-pc-windows-msvc=plan --planned test-cli-rs--windows-latest-x86_64-pc-windows-msvc \
           --job 'test-core---all-features-aarch64-apple-darwin-cargo-macos-latest-test-test-true=never*' \
-          --job 'test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--tests-cargo-false-macos-latest=never*' \
-          --job test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest=plan --planned test-core---all-features-aarch64-linux-android-build-build_--lib_--bins_--tests-cross-false-ubuntu-latest \
+          --job 'test-core---all-features-aarch64-apple-ios-build-build_--lib_--bins_--test-bc9bbade03=never*' \
+          --job test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc=plan --planned test-core---all-features-aarch64-linux-android-build-build_--lib_--bins-dd1e0f1ccc \
           --job test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu=plan --planned test-core---all-features-cargo-test-test-true-ubuntu-latest-x86_64-unknown-linux-gnu \
           --job test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc=plan --planned test-core---all-features-cargo-test-test-true-windows-latest-x86_64-pc-windows-msvc \
           --job 'test-core---no-default-features-aarch64-apple-darwin-cargo-check-false-macos-latest-test=never*' \
-          --job 'test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tests-cargo-check-false-macos-latest=never*' \
-          --job test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest=plan --planned test-core---no-default-features-aarch64-linux-android-build_--lib_--bins_--tests-check-cross-false-ubuntu-latest \
+          --job 'test-core---no-default-features-aarch64-apple-ios-build_--lib_--bins_--tes-b0a94339e0=never*' \
+          --job test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761=plan --planned test-core---no-default-features-aarch64-linux-android-build_--lib_--bins-9a6a070761 \
           --job test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu=plan --planned test-core---no-default-features-cargo-check-false-test-ubuntu-latest-x86_64-unknown-linux-gnu \
           --job test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc=plan --planned test-core---no-default-features-cargo-check-false-test-windows-latest-x86_64-pc-windows-msvc \
           --job typescript=if --planned typescript \
